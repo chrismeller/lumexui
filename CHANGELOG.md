@@ -1,5 +1,12 @@
 # Changelog
 
+## [3.0.1](https://github.com/chrismeller/lumexui/compare/v3.0.0...v3.0.1) (2026-12-26)
+
+
+### Dependency Updates
+
+* update dependency rollup to v4.71.1 ([#53](https://github.com/chrismeller/lumexui/issues/53)) ([5c815ae](https://github.com/chrismeller/lumexui/commit/5c815ae04c1a68bcda14e5dd04bb702fd8d5d63f))
+
 ## [3.0.0](https://github.com/chrismeller/lumexui/compare/v2.5.0...v3.0.0) (2026-11-23)
 
 
