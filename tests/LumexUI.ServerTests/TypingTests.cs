@@ -61,6 +61,28 @@ public sealed class TypingTests( ServerApp app ) : IClassFixture<ServerApp>, IAs
     }
 
     [Fact]
+    public async Task AcceptsTypingBeforeTheInputScriptHasLoaded()
+    {
+        // The input is interactive as soon as it is rendered, which is before its script has been imported.
+        var script = new TaskCompletionSource( TaskCreationOptions.RunContinuationsAsynchronously );
+        await _context.RouteAsync( "**/js/components/input.js", async route =>
+        {
+            await script.Task;
+            await route.ContinueAsync();
+        } );
+        await _page.ReloadAsync();
+
+        await Input( "textbox" ).PressSequentiallyAsync( "abc" );
+        await Expect( Output( "textbox" ) ).ToHaveTextAsync( "abc" );
+
+        script.SetResult();
+        await _page.Keyboard.TypeAsync( "d" );
+        await Expect( Output( "textbox" ) ).ToHaveTextAsync( "abcd" );
+        await RenderAsync();
+        Assert.Equal( "abcd", await Input( "textbox" ).InputValueAsync() );
+    }
+
+    [Fact]
     public async Task KeepsATrailingZeroWhileTypingADecimal()
     {
         await Input( "numbox" ).PressSequentiallyAsync( "1.0" );
@@ -85,9 +107,13 @@ public sealed class TypingTests( ServerApp app ) : IClassFixture<ServerApp>, IAs
     [Fact]
     public async Task ShowsTheValueTheParentSets()
     {
-        await Input( "upper" ).PressSequentiallyAsync( "abc" );
-        await Expect( Output( "upper" ) ).ToHaveTextAsync( "ABC" );
-        await Expect( Input( "upper" ) ).ToHaveValueAsync( "ABC" );
+        // One key at a time: the parent's value replaces the text, so a key typed before it arrives is lost by design.
+        await Input( "upper" ).FocusAsync();
+        await _page.Keyboard.TypeAsync( "a" );
+        await Expect( Input( "upper" ) ).ToHaveValueAsync( "A" );
+        await _page.Keyboard.TypeAsync( "b" );
+        await Expect( Input( "upper" ) ).ToHaveValueAsync( "AB" );
+        await Expect( Output( "upper" ) ).ToHaveTextAsync( "AB" );
 
         await Input( "textbox" ).PressSequentiallyAsync( "abc" );
         await Expect( Output( "textbox" ) ).ToHaveTextAsync( "abc" );
