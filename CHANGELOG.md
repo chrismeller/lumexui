@@ -1,5 +1,17 @@
 # Changelog
 
+## [3.0.1](https://github.com/chrismeller/lumexui/compare/v3.0.0...v3.0.1) (2026-12-27)
+
+
+### Bug Fixes
+
+* keep what the user types when a render arrives late ([#57](https://github.com/chrismeller/lumexui/issues/57)) ([58ee230](https://github.com/chrismeller/lumexui/commit/58ee2304e6bba8b8f8fb75cbb9fa53085c00f1d4))
+
+
+### Dependency Updates
+
+* update dependency rollup to v4.71.1 ([#53](https://github.com/chrismeller/lumexui/issues/53)) ([5c815ae](https://github.com/chrismeller/lumexui/commit/5c815ae04c1a68bcda14e5dd04bb702fd8d5d63f))
+
 ## [3.0.0](https://github.com/chrismeller/lumexui/compare/v2.5.0...v3.0.0) (2026-11-23)
 
 
