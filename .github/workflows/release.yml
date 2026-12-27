@@ -103,6 +103,11 @@ jobs:
         env:
           LUMEXUI_DOCS_PATH: ${{ github.workspace }}/artifacts/docs
 
+      # Releases up to 3.0.0 don't have this project; a manual run can still publish them.
+      - name: Browser tests on Blazor Server
+        if: hashFiles('tests/LumexUI.ServerTests/*.csproj') != ''
+        run: dotnet test tests/LumexUI.ServerTests -c Release --no-build
+
       - name: Pack LumexUI
         run: dotnet pack src/LumexUI/LumexUI.csproj -c Release --no-build --output nupkgs
 

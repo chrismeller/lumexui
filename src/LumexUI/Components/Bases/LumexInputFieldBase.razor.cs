@@ -155,11 +155,29 @@ public abstract partial class LumexInputFieldBase<TValue> : LumexInputBase<TValu
 		!string.IsNullOrEmpty( ErrorMessage ) ||
 		!string.IsNullOrEmpty( ValidationMessage );
 	protected bool HasValue => !string.IsNullOrEmpty( CurrentValueAsString );
+
+	/// <summary>
+	/// Gets the text to render in the input element.
+	/// </summary>
+	/// <remarks>
+	/// This is what the user typed for as long as nothing else has changed the value. The value itself can lag behind
+	/// the text (while a debounce is pending) or format differently ("1.0" is 1), and rendering it would replace the
+	/// text while the user is typing.
+	/// </remarks>
+	private protected string? InputText =>
+		_hasTypedText && EqualityComparer<TValue>.Default.Equals( Value, _typedTextValue )
+			? _typedText
+			: CurrentValueAsString;
+
 	protected bool ClearButtonVisible => ( Clearable || OnCleared.HasDelegate ) && HasValue;
 
 	private readonly RenderFragment _renderMainWrapper;
 	private readonly RenderFragment _renderInputWrapper;
 	private readonly RenderFragment _renderHelperWrapper;
+
+	private bool _hasTypedText;
+	private string? _typedText;
+	private TValue? _typedTextValue; // The value when the text was typed, or the one that was then parsed from it.
 
 	private string _inputType = default!;
 	private IJSObjectReference _jsModule = default!;
@@ -226,6 +244,34 @@ public abstract partial class LumexInputFieldBase<TValue> : LumexInputBase<TValu
 	/// <returns>A <see cref="Task"/> representing the asynchronous value change operation.</returns>
 	protected abstract Task OnChangeAsync( ChangeEventArgs args );
 
+	/// <summary>
+	/// Handles the text the user types. The input element must bind to it with <c>@bind:set</c> and not
+	/// <c>@oninput</c>: only then does Blazor know that the element already has this text. Otherwise it sends the text
+	/// back, and on a slow connection that overwrites whatever was typed in the meantime.
+	/// </summary>
+	private protected Task OnTextTypedAsync( string? text )
+	{
+		_hasTypedText = true;
+		_typedText = text;
+		_typedTextValue = Value;
+
+		return OnInputAsync( new ChangeEventArgs { Value = text } );
+	}
+
+	/// <summary>
+	/// Goes back to rendering the formatted value instead of what the user typed.
+	/// </summary>
+	private protected void DiscardTypedText()
+	{
+		_hasTypedText = false;
+	}
+
+	/// <inheritdoc />
+	private protected override void OnValueParsed( TValue? value )
+	{
+		_typedTextValue = value;
+	}
+
 	/// <inheritdoc />
 	protected override bool TryParseValueFromString( string? value, [MaybeNullWhen( false )] out TValue result )
 	{
@@ -283,6 +329,7 @@ public abstract partial class LumexInputFieldBase<TValue> : LumexInputBase<TValu
 
 	private async Task ClearAsyncCore()
 	{
+		DiscardTypedText();
 		await SetCurrentValueAsync( default );
 		await OnCleared.InvokeAsync();
 		await FocusAsync();

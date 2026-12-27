@@ -83,3 +83,8 @@ jobs:
         run: dotnet test tests/LumexUI.Docs.SmokeTests -c Release --no-build --no-restore --verbosity normal
         env:
           LUMEXUI_DOCS_PATH: ${{ github.workspace }}/artifacts/docs
+
+      # LumexUI on Blazor Server, with the browser's connection held back by the test. Uses the same Playwright
+      # version, and so the same Chromium, as the smoke tests.
+      - name: Browser tests on Blazor Server
+        run: dotnet test tests/LumexUI.ServerTests -c Release --no-build --no-restore --verbosity normal

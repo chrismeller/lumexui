@@ -1,0 +1,54 @@
+@inject ReceivedValues Received
+
+@* Each input sits next to the value the server last rendered for it. *@
+
+<div id="textbox">
+    <LumexTextbox Behavior="@InputBehavior.OnInput" @bind-Value="@_textbox" @bind-Value:after="@( () => Received.Add( "textbox", _textbox ) )" />
+    <output>@_textbox</output>
+</div>
+
+<div id="debounced">
+    <LumexTextbox Behavior="@InputBehavior.OnInput" DebounceDelay="50" @bind-Value="@_debounced" @bind-Value:after="@( () => Received.Add( "debounced", _debounced ) )" />
+    <output>@_debounced</output>
+</div>
+
+<div id="textarea">
+    <LumexTextarea Behavior="@InputBehavior.OnInput" @bind-Value="@_textarea" @bind-Value:after="@( () => Received.Add( "textarea", _textarea ) )" />
+    <output>@_textarea</output>
+</div>
+
+<div id="numbox">
+    <LumexNumbox TValue="double?" Behavior="@InputBehavior.OnInput" @bind-Value="@_numbox" @bind-Value:after="@( () => Received.Add( "numbox", _numbox?.ToString( System.Globalization.CultureInfo.InvariantCulture ) ) )" />
+    <output>@_numbox?.ToString( System.Globalization.CultureInfo.InvariantCulture )</output>
+</div>
+
+<div id="on-change">
+    <LumexNumbox TValue="double?" @bind-Value="@_onChange" />
+    <output>@_onChange?.ToString( System.Globalization.CultureInfo.InvariantCulture )</output>
+</div>
+
+@* The debounce never elapses during a test. *@
+<div id="pending">
+    <LumexTextbox Behavior="@InputBehavior.OnInput" DebounceDelay="3600000" @bind-Value="@_pending" />
+</div>
+
+@* The parent changes what was typed. *@
+<div id="upper">
+    <LumexTextbox Behavior="@InputBehavior.OnInput" Value="@_upper" ValueChanged="@( value => _upper = value?.ToUpperInvariant() )" />
+    <output>@_upper</output>
+</div>
+
+<button id="reset" @onclick="@( () => _textbox = null )">Reset the textbox</button>
+<button id="render" @onclick="@( () => _renders++ )">Render</button>
+<output id="renders">@_renders</output>
+
+@code {
+    private string? _textbox;
+    private string? _debounced;
+    private string? _textarea;
+    private double? _numbox;
+    private double? _onChange;
+    private string? _pending;
+    private string? _upper;
+    private int _renders;
+}

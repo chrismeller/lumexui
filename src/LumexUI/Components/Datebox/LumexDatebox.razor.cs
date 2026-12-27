@@ -87,6 +87,7 @@ public partial class LumexDatebox<TValue> : LumexInputFieldBase<TValue>
 	/// <inheritdoc />
 	protected override Task OnChangeAsync( ChangeEventArgs args )
 	{
+		DiscardTypedText();
 		return SetCurrentValueAsStringAsync( (string?)args.Value );
 	}
 
