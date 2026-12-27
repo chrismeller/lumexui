@@ -180,7 +180,7 @@ public abstract partial class LumexInputFieldBase<TValue> : LumexInputBase<TValu
 	private TValue? _typedTextValue; // The value when the text was typed, or the one that was then parsed from it.
 
 	private string _inputType = default!;
-	private IJSObjectReference _jsModule = default!;
+	private Task<IJSObjectReference>? _jsModule;
 
 	/// <summary>
 	/// Initializes a new instance of the <see cref="LumexInputFieldBase{TValue}"/>.
@@ -215,7 +215,7 @@ public abstract partial class LumexInputFieldBase<TValue> : LumexInputBase<TValu
 	{
 		if( firstRender )
 		{
-			_jsModule = await JSRuntime.InvokeAsync<IJSObjectReference>( "import", JavaScriptFile );
+			await GetJsModuleAsync();
 
 			if( Autofocus )
 			{
@@ -290,7 +290,8 @@ public abstract partial class LumexInputFieldBase<TValue> : LumexInputBase<TValu
 		}
 		else
 		{
-			ValidationMessage = await _jsModule.InvokeAsync<string>( "input.getValidationMessage", ElementReference );
+			var jsModule = await GetJsModuleAsync();
+			ValidationMessage = await jsModule.InvokeAsync<string>( "input.getValidationMessage", ElementReference );
 		}
 
 		Invalid = !string.IsNullOrEmpty( ErrorMessage ) ||
@@ -327,6 +328,15 @@ public abstract partial class LumexInputFieldBase<TValue> : LumexInputBase<TValu
 		}
 	}
 
+	/// <summary>
+	/// Gets the input's script, importing it the first time. The user can type before the import has finished, so
+	/// everything that needs the script must wait for it here.
+	/// </summary>
+	private Task<IJSObjectReference> GetJsModuleAsync()
+	{
+		return _jsModule ??= JSRuntime.InvokeAsync<IJSObjectReference>( "import", JavaScriptFile ).AsTask();
+	}
+
 	private async Task ClearAsyncCore()
 	{
 		DiscardTypedText();
@@ -340,9 +350,10 @@ public abstract partial class LumexInputFieldBase<TValue> : LumexInputBase<TValu
 	{
 		try
 		{
-			if( _jsModule is not null )
+			if( _jsModule is { IsCompletedSuccessfully: true } )
 			{
-				await _jsModule.DisposeAsync().ConfigureAwait( false );
+				var jsModule = await _jsModule.ConfigureAwait( false );
+				await jsModule.DisposeAsync().ConfigureAwait( false );
 			}
 		}
 		catch( Exception ex ) when( ex is JSDisconnectedException or OperationCanceledException )
