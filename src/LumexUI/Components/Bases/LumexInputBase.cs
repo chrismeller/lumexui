@@ -172,11 +172,13 @@ public abstract class LumexInputBase<TValue> : LumexComponentBase
             // Then all subclasses get nullable support almost automatically (they just have to
             // not reject Nullable<T> based on the type itself).
             _parsingFailed = false;
+            OnValueParsed( default );
             CurrentValue = default;
         }
         else if( TryParseValueFromString( value, out var parsedValue ) )
         {
             _parsingFailed = false;
+            OnValueParsed( parsedValue );
             CurrentValue = parsedValue;
         }
         else
@@ -187,6 +189,12 @@ public abstract class LumexInputBase<TValue> : LumexComponentBase
         // Set a validation message if an input value has triggered the HTML validation.
         await SetValidationMessageAsync();
     }
+
+    /// <summary>
+    /// Called with the value parsed from the input's text, just before it becomes the current value.
+    /// </summary>
+    /// <param name="value">The parsed value.</param>
+    private protected virtual void OnValueParsed( TValue? value ) { }
 
     /// <summary>
     /// Handles the focus event asynchronously.

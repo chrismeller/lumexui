@@ -52,7 +52,9 @@
 
                 <input type="@_inputType"
                        class="@InputClass"
-                       value="@CurrentValueAsString"
+                       @bind:get="@InputText"
+                       @bind:set="@OnTextTypedAsync"
+                       @bind:event="oninput"
                        placeholder="@Placeholder"
                        disabled="@Disabled"
                        readonly="@ReadOnly"
@@ -64,7 +66,6 @@
                        @ref="@ElementReference"
                        @attributes="@AdditionalAttributes"
                        @onchange="@OnChangeAsync"
-                       @oninput="@OnInputAsync"
                        @onfocus="@OnFocusAsync"
                        @onblur="@OnBlurAsync" />
 

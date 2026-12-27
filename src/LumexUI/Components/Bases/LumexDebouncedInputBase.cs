@@ -78,6 +78,7 @@ public abstract class LumexDebouncedInputBase<TValue> : LumexInputFieldBase<TVal
 			return Task.CompletedTask;
 		}
 
+		DiscardTypedText();
 		return SetCurrentValueAsStringAsync( (string?)args.Value );
 	}
 
