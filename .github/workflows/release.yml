@@ -114,8 +114,18 @@ jobs:
       - name: Check package contents
         run: dotnet run scripts/check-package.cs -- nupkgs/LumexUI.*.nupkg
 
+      # --skip-duplicate on both pushes, so a manual run can publish a version to the feed that's missing it
+      # when the other feed already has it.
       - name: Push to GitHub Packages
         run: >-
           dotnet nuget push "nupkgs/*.nupkg"
           --source "https://nuget.pkg.github.com/${{ github.repository_owner }}/index.json"
           --api-key "${{ secrets.GITHUB_TOKEN }}"
+          --skip-duplicate
+
+      - name: Push to MooGet
+        run: >-
+          dotnet nuget push "nupkgs/*.nupkg"
+          --source "https://mooget.dev/lumexui/lumexui/v3/index.json"
+          --api-key "${{ secrets.MOOGET_PUBLISH_TOKEN }}"
+          --skip-duplicate
