@@ -1,5 +1,17 @@
 # Changelog
 
+## [3.0.2](https://github.com/chrismeller/lumexui/compare/v3.0.1...v3.0.2) (2026-12-27)
+
+
+### Bug Fixes
+
+* accept typing before the input's script has loaded ([#58](https://github.com/chrismeller/lumexui/issues/58)) ([55cf56b](https://github.com/chrismeller/lumexui/commit/55cf56bd40d8c31cbd50694347f1d090db0f0e44))
+
+
+### Dependency Updates
+
+* pin dependencies ([#13](https://github.com/chrismeller/lumexui/issues/13)) ([b33c8e5](https://github.com/chrismeller/lumexui/commit/b33c8e5b12b3b9b39968f906a40684dcaf7429e2))
+
 ## [3.0.1](https://github.com/chrismeller/lumexui/compare/v3.0.0...v3.0.1) (2026-12-27)
 
 
