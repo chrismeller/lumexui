@@ -1,5 +1,28 @@
 # Changelog
 
+## [3.0.3](https://github.com/chrismeller/lumexui/compare/v3.0.2...v3.0.3) (2026-12-31)
+
+
+### Dependency Updates
+
+* update .net sdk and images ([#61](https://github.com/chrismeller/lumexui/issues/61)) ([d5f3d03](https://github.com/chrismeller/lumexui/commit/d5f3d03e63ef22727c5a8f21c113cab7378a4da1))
+* update actions/cache action to v6 ([#66](https://github.com/chrismeller/lumexui/issues/66)) ([6a4ef43](https://github.com/chrismeller/lumexui/commit/6a4ef436e2f5d905f5212afc18152ff757aa9909))
+* update actions/checkout action to v7 ([#67](https://github.com/chrismeller/lumexui/issues/67)) ([a3e80c8](https://github.com/chrismeller/lumexui/commit/a3e80c84f0253bbab027e13d147760853dd8592e))
+* update actions/setup-dotnet action to v6 ([#68](https://github.com/chrismeller/lumexui/issues/68)) ([ecda3ae](https://github.com/chrismeller/lumexui/commit/ecda3aef9f48574965fc59a2c16433ff43fe000e))
+* update amannn/action-semantic-pull-request action to v6.1.5 ([#64](https://github.com/chrismeller/lumexui/issues/64)) ([bea1964](https://github.com/chrismeller/lumexui/commit/bea1964e5851bbfaf82f15e179e51aa18caed311))
+* update codecov/codecov-action action to v7 ([#69](https://github.com/chrismeller/lumexui/issues/69)) ([9054012](https://github.com/chrismeller/lumexui/commit/90540126ed83377f219ae3dda6388acbaee04c85))
+* update dependency @floating-ui/dom to v1.8.1 ([#65](https://github.com/chrismeller/lumexui/issues/65)) ([988953d](https://github.com/chrismeller/lumexui/commit/988953d9dd536732cedad961b6ed9ce06b24dfb1))
+* update dependency markdig to 1.8.0 ([#75](https://github.com/chrismeller/lumexui/issues/75)) ([b7da8fe](https://github.com/chrismeller/lumexui/commit/b7da8fe48e2b681ca40a3d4bed7f0bb8674a5304))
+* update dependency microsoft.net.test.sdk to 18.13.0 ([#77](https://github.com/chrismeller/lumexui/issues/77)) ([e4bbbb2](https://github.com/chrismeller/lumexui/commit/e4bbbb29bb19d3f7a298119ad67680d31fb13c89))
+* update dotnet monorepo ([#71](https://github.com/chrismeller/lumexui/issues/71)) ([6a5d09c](https://github.com/chrismeller/lumexui/commit/6a5d09cea32b35980b80a66ab66a80f8a9f31fbd))
+* update github/codeql-action action to v4 ([#70](https://github.com/chrismeller/lumexui/issues/70)) ([595fde0](https://github.com/chrismeller/lumexui/commit/595fde01af2a6662b89381b6996f2ead3e1b79ae))
+* update googleapis/release-please-action action to v5.0.4 ([#72](https://github.com/chrismeller/lumexui/issues/72)) ([7127a1a](https://github.com/chrismeller/lumexui/commit/7127a1ae3bce0ac6be671f786db3f1113976e4ea))
+* update jdx/mise-action digest to 52c224d ([#76](https://github.com/chrismeller/lumexui/issues/76)) ([de0c8ba](https://github.com/chrismeller/lumexui/commit/de0c8ba14bb5fcb1b1e465ae66517ba658238d99))
+* update jdx/mise-action digest to a5ec3d5 ([#60](https://github.com/chrismeller/lumexui/issues/60)) ([d786509](https://github.com/chrismeller/lumexui/commit/d786509c93a7b09c3891ba631132406b41e4efb7))
+* update LumexUI.Motion to 0.2.1 ([#78](https://github.com/chrismeller/lumexui/issues/78)) ([549a0a5](https://github.com/chrismeller/lumexui/commit/549a0a5d2210afd1f318a716512ad082662e8612))
+* update pnpm to v10.34.10 ([#73](https://github.com/chrismeller/lumexui/issues/73)) ([97b8391](https://github.com/chrismeller/lumexui/commit/97b8391c179d9f5c04ee0d1ce7401ec2ecc6dfa2))
+* update xunit and microsoft.testing.platform ([#74](https://github.com/chrismeller/lumexui/issues/74)) ([9ee1606](https://github.com/chrismeller/lumexui/commit/9ee160642d01beaca718fd28f245cd12debee128))
+
 ## [3.0.2](https://github.com/chrismeller/lumexui/compare/v3.0.1...v3.0.2) (2026-12-27)
 
 
